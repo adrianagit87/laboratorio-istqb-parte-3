@@ -17,6 +17,50 @@
         </p>
       </header>
 
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="section-heading">
+          <span class="intro-badge">i</span>
+          <div>
+            <h2 id="intro-title">Cómo usar este laboratorio</h2>
+            <p>Léelo una vez y no necesitas salir de aquí</p>
+          </div>
+        </div>
+
+        <p>
+          Esta es una tienda de juguete: no vende nada. Existe solo para practicar
+          diseño de pruebas. Cada una de las tres secciones de abajo aplica una
+          técnica del Capítulo 4 del syllabus ISTQB.
+        </p>
+
+        <ul class="intro-list">
+          <li>
+            <strong>Pruébala a mano.</strong> Completa cada formulario y mira el
+            resultado en la caja que aparece justo debajo. Los mensajes en
+            MAYÚSCULAS (<code>LOGIN_REQUIRED</code>, <code>OUT_OF_STOCK</code>…) son
+            los mismos que verifican las pruebas automatizadas.
+          </li>
+          <li>
+            <strong>Córrela automatizada.</strong> Desde la terminal,
+            <code>npm test</code> levanta esta misma app y ejecuta las 30 pruebas de
+            Playwright contra ella.
+          </li>
+          <li>
+            <strong>Rómpela a propósito.</strong> Edita una regla en
+            <code>app/app.js</code> y vuelve a correr <code>npm test</code>: un test
+            que no sabes fallar no es un test que conoces.
+          </li>
+        </ul>
+
+        <p class="login-note">
+          <strong>¿Dónde se hace login?</strong> No hay una pantalla de login
+          aparte, y es intencional. Cuando creas una cuenta válida en
+          <strong>Registro</strong>, quedas autenticada: esa es la primera de las
+          tres condiciones del <strong>Checkout</strong>. También puedes marcar o
+          desmarcar “Usuario autenticado” a mano para probar cada combinación de la
+          tabla de decisión sin registrarte una y otra vez.
+        </p>
+      </section>
+
       <section aria-labelledby="registration-title">
         <div class="section-heading">
           <span>01</span>
@@ -55,6 +99,13 @@
             <p>Tabla de decisión</p>
           </div>
         </div>
+
+        <p class="hint">
+          “Usuario autenticado” se enciende sola cuando creas la cuenta arriba.
+          Aquí puedes marcarla o desmarcarla a mano para probar las 8
+          combinaciones de la tabla. Si está apagada, el resultado es
+          <code>LOGIN_REQUIRED</code>.
+        </p>
 
         <form id="checkout-form">
           <fieldset>
@@ -98,6 +149,7 @@
         <div id="order-result" class="result" role="status" aria-live="polite"></div>
       </section>
     </main>
+    <footer class="brand">&gt;Calidad_sin_Humo</footer>
     <script type="module" src="/app.js"></script>
   </body>
 </html>
