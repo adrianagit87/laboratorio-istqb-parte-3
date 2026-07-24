@@ -1,0 +1,85 @@
+
+> laboratorio-istqb-parte-3@1.0.0 test
+> playwright test
+
+
+Running 30 tests using 5 workers
+
+  ✓   1 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R5: devuelve OUT_OF_STOCK (939ms)
+  ✓   5 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R1: devuelve LOGIN_REQUIRED (928ms)
+  ✓   3 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R3: devuelve LOGIN_REQUIRED (942ms)
+  ✓   2 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R2: devuelve LOGIN_REQUIRED (954ms)
+  ✓   4 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R4: devuelve LOGIN_REQUIRED (971ms)
+  ✓   7 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R6: devuelve OUT_OF_STOCK (471ms)
+  ✓   6 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R7: devuelve PAYMENT_REJECTED (492ms)
+  ✓   8 [chromium] › tests/checkout.spec.ts:18:5 › Checkout — tabla de decisión completa › R8: devuelve ORDER_CREATED (563ms)
+  ✓  10 [chromium] › tests/pedido.spec.ts:8:1 › recorre el flujo válido hasta ENTREGADO (555ms)
+  ✓   9 [chromium] › tests/e2e.spec.ts:3:1 › registro → checkout → entrega del pedido (739ms)
+  ✓  12 [chromium] › tests/pedido.spec.ts:31:1 › permite cancelar un pedido creado (363ms)
+  ✓  11 [chromium] › tests/pedido.spec.ts:22:1 › rechaza una transición inválida sin cambiar el estado (373ms)
+  ✓  13 [chromium] › tests/pedido.spec.ts:38:1 › permite cancelar un pedido pagado (376ms)
+  ✓  14 [chromium] › tests/pedido.spec.ts:46:1 › no permite modificar un pedido cancelado (358ms)
+  ✓  17 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › usuario demasiado corto (388ms)
+  ✓  15 [chromium] › tests/pedido.spec.ts:58:1 › no permite modificar un pedido entregado (513ms)
+  ✓  16 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › datos válidos (406ms)
+  ✓  19 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › email sin arroba (504ms)
+  ✓  18 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › email sin dominio (506ms)
+  ✓  20 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › email con espacios (450ms)
+  ✓  22 [chromium] › tests/registro.spec.ts:50:5 › Registro — particiones de equivalencia › contraseña demasiado corta (442ms)
+  ✓  23 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › username: longitud 2 (364ms)
+  ✓  24 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › username: longitud 3 (387ms)
+  ✓  26 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › username: longitud 21 (314ms)
+  ✓  25 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › username: longitud 20 (331ms)
+  ✓  27 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › password: longitud 7 (301ms)
+  ✓  28 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › password: longitud 8 (327ms)
+  ✓  30 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › password: longitud 21 (228ms)
+  ✓  29 [chromium] › tests/registro.spec.ts:86:5 › Registro — análisis de valores límite › password: longitud 20 (281ms)
+  ✘  21 [chromium] › tests/registro.spec.ts:60:1 › acumula los códigos de todos los campos inválidos (5.5s)
+
+
+  1) [chromium] › tests/registro.spec.ts:60:1 › acumula los códigos de todos los campos inválidos ──
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#registration-result')
+    Expected: "Registro rechazado: USERNAME_LENGTH, EMAIL_INVALID, PASSWORD_LENGTH"
+    Received: "Registro rechazado: USERNAME_LENGTH"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#registration-result')
+        14 × locator resolved to <div role="status" aria-live="polite" class="result error" id="registration-result">Registro rechazado: USERNAME_LENGTH</div>
+           - unexpected value "Registro rechazado: USERNAME_LENGTH"
+
+
+      66 |   });
+      67 |
+    > 68 |   await expect(page.locator("#registration-result")).toHaveText(
+         |                                                      ^
+      69 |     "Registro rechazado: USERNAME_LENGTH, EMAIL_INVALID, PASSWORD_LENGTH",
+      70 |   );
+      71 | });
+        at /Users/adrianatrocherobles/Proyectos/BLOG-breeze/laboratorio-istqb-parte-3/tests/registro.spec.ts:68:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/registro-acumula-los-códigos-de-todos-los-campos-inválidos-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/registro-acumula-los-códigos-de-todos-los-campos-inválidos-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/registro-acumula-los-códigos-de-todos-los-campos-inválidos-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/registro-acumula-los-códigos-de-todos-los-campos-inválidos-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/registro-acumula-los-códigos-de-todos-los-campos-inválidos-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/registro.spec.ts:60:1 › acumula los códigos de todos los campos inválidos ───
+  29 passed (9.2s)

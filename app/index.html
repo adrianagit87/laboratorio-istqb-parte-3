@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISTQB con código — laboratorio E2E</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">ISTQB CON CÓDIGO · PARTE 3</p>
+        <h1>Una tienda pequeña para diseñar pruebas grandes</h1>
+        <p>
+          Registro, checkout y seguimiento del pedido. Cada sección existe para aplicar una
+          técnica de diseño antes de automatizar.
+        </p>
+      </header>
+
+      <section aria-labelledby="registration-title">
+        <div class="section-heading">
+          <span>01</span>
+          <div>
+            <h2 id="registration-title">Registro</h2>
+            <p>Partición de equivalencia + valores límite</p>
+          </div>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <label>
+            Nombre de usuario
+            <input id="username" name="username" autocomplete="username" />
+            <small>Entre 3 y 20 caracteres.</small>
+          </label>
+          <label>
+            Email
+            <input id="email" name="email" type="email" autocomplete="email" />
+            <small>Debe tener texto antes y después de @, y un dominio.</small>
+          </label>
+          <label>
+            Contraseña
+            <input id="password" name="password" type="password" autocomplete="new-password" />
+            <small>Entre 8 y 20 caracteres.</small>
+          </label>
+          <button type="submit">Crear cuenta</button>
+        </form>
+        <div id="registration-result" class="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="checkout-title">
+        <div class="section-heading">
+          <span>02</span>
+          <div>
+            <h2 id="checkout-title">Checkout</h2>
+            <p>Tabla de decisión</p>
+          </div>
+        </div>
+
+        <form id="checkout-form">
+          <fieldset>
+            <legend>Condiciones del pedido</legend>
+            <label class="checkbox">
+              <input id="authenticated" type="checkbox" />
+              Usuario autenticado
+            </label>
+            <label class="checkbox">
+              <input id="in-stock" type="checkbox" />
+              Producto con stock
+            </label>
+            <label class="checkbox">
+              <input id="payment-approved" type="checkbox" />
+              Pago aprobado
+            </label>
+          </fieldset>
+          <button type="submit">Confirmar compra</button>
+        </form>
+        <div id="checkout-result" class="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="order-title">
+        <div class="section-heading">
+          <span>03</span>
+          <div>
+            <h2 id="order-title">Seguimiento del pedido</h2>
+            <p>Transición de estados</p>
+          </div>
+        </div>
+
+        <p class="state-line">Estado actual: <strong id="order-state">CREADO</strong></p>
+        <div class="actions" aria-label="Acciones del pedido">
+          <button type="button" data-action="PAY">Pagar</button>
+          <button type="button" data-action="PREPARE">Preparar</button>
+          <button type="button" data-action="SHIP">Enviar</button>
+          <button type="button" data-action="DELIVER">Entregar</button>
+          <button type="button" data-action="CANCEL" class="secondary">Cancelar</button>
+          <button type="button" id="reset-order" class="ghost">Reiniciar</button>
+        </div>
+        <div id="order-result" class="result" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

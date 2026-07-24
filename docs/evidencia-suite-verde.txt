@@ -1,0 +1,39 @@
+
+> laboratorio-istqb-parte-3@1.0.0 test
+> playwright test
+
+
+Running 30 tests using 5 workers
+
+  ✓   1 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R3: devuelve LOGIN_REQUIRED (799ms)
+  ✓   4 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R5: devuelve OUT_OF_STOCK (914ms)
+  ✓   5 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R2: devuelve LOGIN_REQUIRED (814ms)
+  ✓   2 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R4: devuelve LOGIN_REQUIRED (931ms)
+  ✓   3 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R1: devuelve LOGIN_REQUIRED (832ms)
+  ✓   6 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R6: devuelve OUT_OF_STOCK (472ms)
+  ✓   7 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R7: devuelve PAYMENT_REJECTED (491ms)
+  ✓   8 [chromium] › tests/checkout.spec.ts:66:5 › Checkout — tabla de decisión completa › R8: devuelve ORDER_CREATED (535ms)
+  ✓  10 [chromium] › tests/pedido.spec.ts:8:1 › recorre el flujo válido hasta ENTREGADO (581ms)
+  ✓   9 [chromium] › tests/e2e.spec.ts:3:1 › registro → checkout → entrega del pedido (715ms)
+  ✓  11 [chromium] › tests/pedido.spec.ts:22:1 › rechaza una transición inválida sin cambiar el estado (288ms)
+  ✓  12 [chromium] › tests/pedido.spec.ts:33:1 › permite cancelar un pedido creado (325ms)
+  ✓  13 [chromium] › tests/pedido.spec.ts:40:1 › permite cancelar un pedido pagado (354ms)
+  ✓  14 [chromium] › tests/pedido.spec.ts:48:1 › no permite modificar un pedido cancelado (338ms)
+  ✓  16 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › datos válidos (358ms)
+  ✓  15 [chromium] › tests/pedido.spec.ts:60:1 › no permite modificar un pedido entregado (431ms)
+  ✓  17 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › usuario demasiado corto (369ms)
+  ✓  18 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › email sin arroba (335ms)
+  ✓  19 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › email sin dominio (407ms)
+  ✓  20 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › email con espacios (358ms)
+  ✓  21 [chromium] › tests/registro.spec.ts:54:5 › Registro — particiones de equivalencia › contraseña demasiado corta (384ms)
+  ✓  22 [chromium] › tests/registro.spec.ts:66:1 › acumula los códigos de todos los campos inválidos (377ms)
+  ✓  23 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › username: longitud 2 (352ms)
+  ✓  24 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › username: longitud 3 (354ms)
+  ✓  25 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › username: longitud 20 (323ms)
+  ✓  26 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › username: longitud 21 (343ms)
+  ✓  27 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › password: longitud 7 (354ms)
+  ✓  28 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › password: longitud 8 (347ms)
+  ✓  29 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › password: longitud 20 (281ms)
+  ✓  30 [chromium] › tests/registro.spec.ts:92:5 › Registro — análisis de valores límite › password: longitud 21 (238ms)
+
+  30 passed (4.6s)

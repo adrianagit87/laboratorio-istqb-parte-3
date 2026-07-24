@@ -1,0 +1,51 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/registro.spec.ts:61:5 › Registro — análisis de valores límite › username: longitud 21 (6.2s)
+
+
+  1) [chromium] › tests/registro.spec.ts:61:5 › Registro — análisis de valores límite › username: longitud 21 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#registration-result')
+    Expected substring: "USERNAME_LENGTH"
+    Received string:    "Cuenta creada correctamente"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('#registration-result')
+        14 × locator resolved to <div role="status" aria-live="polite" class="result success" id="registration-result">Cuenta creada correctamente</div>
+           - unexpected value "Cuenta creada correctamente"
+
+
+      68 |       await submitRegistration(page, data);
+      69 |
+    > 70 |       await expect(page.locator("#registration-result")).toContainText(
+         |                                                          ^
+      71 |         boundary.valid ? "Cuenta creada correctamente" : `${boundary.field.toUpperCase()}_LENGTH`,
+      72 |       );
+      73 |     });
+        at /Users/adrianatrocherobles/Proyectos/BLOG-breeze/laboratorio-istqb-parte-3/tests/registro.spec.ts:70:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/registro-Registro-—-anális-99a5a-límite-username-longitud-21-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/registro-Registro-—-anális-99a5a-límite-username-longitud-21-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/registro-Registro-—-anális-99a5a-límite-username-longitud-21-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/registro-Registro-—-anális-99a5a-límite-username-longitud-21-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/registro-Registro-—-anális-99a5a-límite-username-longitud-21-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/registro.spec.ts:61:5 › Registro — análisis de valores límite › username: longitud 21 
